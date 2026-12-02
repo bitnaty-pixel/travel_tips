@@ -1,47 +1,26 @@
-# TanStack Chat Template
+# Travel Tips — AI Travel Concierge
 
-![TanStack Starter Preview](tanstack-starter-preview.jpg)
+A premium AI travel assistant that helps travellers plan holidays and discover destinations, in **English and Czech**. Built on the TanStack Chat template (TanStack Start + Claude).
 
-A modern chat template built with TanStack Router and Claude AI integration features a clean and responsive interface.
+## Sections
 
-**⚡ View demo:** [https://tanstack-starter.netlify.app/](https://tanstack-starter.netlify.app/)
+- **Destination Finder:** destination ideas matched to your style, budget, season and departure country
+- **AI Travel Planner:** day-by-day itinerary
+- **Travel Budget Calculator:** instant cost breakdown (by style, price level, travellers and days) plus an optional AI estimate for the specific destination
+- **Local Travel Tips:** etiquette, transport, money, safety, food and phrases
+- **Packing List Generator:** AI-generated, interactive checklist
+- **AI Travel Chat:** the original chat with saved conversations, now aware of your trip
 
-**Breaking Changes from Previous Versions:**
-- Migrated from Vinxi to Vite 7+ architecture
-- Updated server function API (`.validator()` → `.inputValidator()`)
-- New router export pattern (`getRouter` instead of `createRouter`)
-- Renamed devtools package (`@tanstack/react-router-devtools`)
+You enter your trip once (departure country, destination, dates, budget and currency, number of travellers, and travel style: luxury, adventure, beach, culture or budget). It is saved in the browser and used by every section. Switch languages with the **EN / CS** toggle in the header; the AI replies in the selected language.
 
-## Table of Contents
-- [Deploy to Netlify](#deploy-to-netlify)
-- [Features](#features)
-  - [AI Capabilities](#ai-capabilities)
-  - [User Experience](#user-experience)
-- [Project Structure](#project-structure)
-  - [Key Directories](#key-directories)
-- [Architecture](#architecture)
-  - [Tech Stack](#tech-stack)
-  - [Prerequisites](#prerequisites)
-- [Getting Started](#getting-started)
-  - [Local Setup](#local-setup)
-  - [Local Setup with Netlify Dev](#local-setup-with-netlify-dev-recommended)
-  - [Troubleshooting](#troubleshooting)
-  - [Building For Production](#building-for-production)
-- [Styling](#styling)
-- [Error Monitoring](#error-monitoring)
-- [Environment Configuration](#environment-configuration)
-  - [Anthropic API Key](#anthropic-api-key)
-    - [For Local Development](#for-local-development)
-    - [For Netlify Deployment with AI Gateway](#for-netlify-deployment-with-ai-gateway)
-    - [Using Your Own Anthropic API Key in Production](#using-your-own-anthropic-api-key-in-production)
-  - [Convex Configuration (Optional)](#convex-configuration-optional)
-- [Routing](#routing)
-  - [Adding A Route](#adding-a-route)
-  - [Adding Links](#adding-links)
-  - [Using A Layout](#using-a-layout)
-- [Data Fetching](#data-fetching)
-- [State Management](#state-management)
-- [Learn More](#learn-more)
+### Where things live
+
+| Path | Purpose |
+|------|---------|
+| `src/utils/ai.ts` | Server function calling Claude (travel system prompt + language) |
+| `src/utils/stream.ts` | Client helper that reads the streamed AI response |
+| `src/travel/` | i18n dictionary, trip context, prompts, budget model, `useAITool` hook |
+| `src/components/travel/` | Header, trip form, sections, budget calculator, chat |
 
 ## Deploy to Netlify
 

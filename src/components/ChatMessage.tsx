@@ -1,7 +1,5 @@
-import ReactMarkdown from 'react-markdown'
-import rehypeRaw from 'rehype-raw'
-import rehypeSanitize from 'rehype-sanitize'
-import rehypeHighlight from 'rehype-highlight'
+import { Compass } from 'lucide-react'
+import { Markdown } from './Markdown'
 import type { Message } from '../utils/ai'
 
 interface ChatMessageProps {
@@ -9,36 +7,24 @@ interface ChatMessageProps {
   isStreaming?: boolean
 }
 
-export const ChatMessage = ({ message, isStreaming = false }: ChatMessageProps) => (
-  <div
-    className={`py-6 streaming-message ${
-      message.role === 'assistant'
-        ? 'bg-gradient-to-r from-orange-500/5 to-red-600/5'
-        : 'bg-transparent'
-    }`}
-  >
-    <div className="flex items-start w-full max-w-3xl gap-4 mx-auto">
-      {message.role === 'assistant' ? (
-        <div className="flex items-center justify-center flex-shrink-0 w-8 h-8 ml-4 text-sm font-medium text-white rounded-lg bg-gradient-to-r from-orange-500 to-red-600">
-          AI
-        </div>
-      ) : (
-        <div className="flex items-center justify-center flex-shrink-0 w-8 h-8 text-sm font-medium text-white bg-gray-700 rounded-lg">
-          Y
-        </div>
-      )}
-      <div className={`flex-1 min-w-0 mr-4 ${isStreaming ? 'streaming-cursor' : ''}`}>
-        <ReactMarkdown
-          className="prose dark:prose-invert max-w-none"
-          rehypePlugins={[
-            rehypeRaw,
-            rehypeSanitize,
-            rehypeHighlight,
-          ]}
-        >
-          {message.content}
-        </ReactMarkdown>
+export const ChatMessage = ({ message, isStreaming = false }: ChatMessageProps) =>
+  message.role === 'assistant' ? (
+    <div className="flex items-start gap-3 py-3 streaming-message">
+      <div className="flex items-center justify-center w-8 h-8 rounded-full shrink-0 bg-forest text-gold">
+        <Compass className="w-4 h-4" />
+      </div>
+      <div
+        className={`flex-1 min-w-0 px-5 py-4 bg-white border rounded-2xl rounded-tl-md border-sand/80 shadow-soft ${
+          isStreaming ? 'streaming-cursor' : ''
+        }`}
+      >
+        <Markdown>{message.content}</Markdown>
       </div>
     </div>
-  </div>
-); 
+  ) : (
+    <div className="flex justify-end py-3 streaming-message">
+      <div className="max-w-[85%] px-5 py-3 text-sm leading-relaxed whitespace-pre-wrap rounded-2xl rounded-tr-md bg-forest text-cream">
+        {message.content}
+      </div>
+    </div>
+  )

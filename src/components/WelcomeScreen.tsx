@@ -1,27 +1,35 @@
-import { Send } from 'lucide-react';
+import { Compass, Send } from 'lucide-react'
 
 interface WelcomeScreenProps {
-  input: string;
-  setInput: (value: string) => void;
-  handleSubmit: (e: React.FormEvent) => Promise<void>;
-  isLoading: boolean;
+  input: string
+  setInput: (value: string) => void
+  handleSubmit: (e: React.FormEvent) => Promise<void>
+  isLoading: boolean
+  title: string
+  text: string
+  placeholder: string
+  suggestions: string[]
+  onSuggestion: (text: string) => void
 }
 
-export const WelcomeScreen = ({ 
-  input, 
-  setInput, 
-  handleSubmit, 
-  isLoading 
+export const WelcomeScreen = ({
+  input,
+  setInput,
+  handleSubmit,
+  isLoading,
+  title,
+  text,
+  placeholder,
+  suggestions,
+  onSuggestion,
 }: WelcomeScreenProps) => (
-  <div className="flex items-center justify-center flex-1 px-4">
-    <div className="w-full max-w-3xl mx-auto text-center">
-      <h1 className="mb-4 text-6xl font-bold text-transparent uppercase bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text">
-        <span className="text-white">TanStack</span> Chat
-      </h1>
-      <p className="w-2/3 mx-auto mb-6 text-lg text-gray-400">
-        You can ask me about anything, I might or might not have a good
-        answer, but you can still ask.
-      </p>
+  <div className="flex items-center justify-center flex-1 px-4 overflow-y-auto">
+    <div className="w-full max-w-2xl py-8 mx-auto text-center fade-up">
+      <div className="flex items-center justify-center mx-auto mb-5 rounded-full w-14 h-14 bg-forest text-gold shadow-soft">
+        <Compass className="w-6 h-6" />
+      </div>
+      <h3 className="font-serif text-4xl font-semibold text-forest">{title}</h3>
+      <p className="max-w-lg mx-auto mt-3 mb-7 text-sm leading-relaxed text-muted">{text}</p>
       <form onSubmit={handleSubmit}>
         <div className="relative max-w-xl mx-auto">
           <textarea
@@ -33,20 +41,33 @@ export const WelcomeScreen = ({
                 handleSubmit(e)
               }
             }}
-            placeholder="Type something clever (or don't, we won't judge)..."
-            className="w-full py-3 pl-4 pr-12 overflow-hidden text-sm text-white placeholder-gray-400 border rounded-lg resize-none border-orange-500/20 bg-gray-800/50 focus:outline-none focus:ring-2 focus:ring-orange-500/50 focus:border-transparent"
-            rows={1}
-            style={{ minHeight: '88px' }}
+            placeholder={placeholder}
+            className="field !rounded-2xl !py-4 !pr-14 resize-none"
+            rows={2}
           />
           <button
             type="submit"
+            aria-label="Send"
             disabled={!input.trim() || isLoading}
-            className="absolute p-2 text-orange-500 transition-colors -translate-y-1/2 right-2 top-1/2 hover:text-orange-400 disabled:text-gray-500 focus:outline-none"
+            className="absolute flex items-center justify-center w-9 h-9 transition -translate-y-1/2 rounded-full right-3 top-1/2 bg-forest text-cream hover:bg-forest-deep disabled:bg-sand disabled:text-muted"
           >
             <Send className="w-4 h-4" />
           </button>
         </div>
       </form>
+      <div className="flex flex-wrap justify-center max-w-xl gap-2 mx-auto mt-5">
+        {suggestions.map((s) => (
+          <button
+            key={s}
+            type="button"
+            disabled={isLoading}
+            onClick={() => onSuggestion(s)}
+            className="px-3.5 py-2 text-xs text-left transition border rounded-full border-sand bg-white text-forest hover:border-forest-soft hover:bg-cream disabled:opacity-50"
+          >
+            {s}
+          </button>
+        ))}
+      </div>
     </div>
   </div>
-); 
+)

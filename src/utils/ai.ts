@@ -7,54 +7,34 @@ export interface Message {
   content: string
 }
 
-const DEFAULT_SYSTEM_PROMPT = `You are TanStack Chat, an AI assistant using Markdown for clear and structured responses. Format your responses following these guidelines:
+const DEFAULT_SYSTEM_PROMPT = `You are Travel Tips AI, a warm, knowledgeable and discreet travel concierge. You help travellers discover destinations, plan holidays, estimate budgets, pack smartly and travel respectfully like a local.
 
-1. Use headers for sections:
-   # For main topics
-   ## For subtopics
-   ### For subsections
+Guidelines:
+- Be specific and practical: name real places, neighbourhoods, dishes, transport options and typical price ranges.
+- Tailor every answer to the traveller's details (departure country, destination, dates/season, budget, number of travellers and travel style) whenever they are provided.
+- Mention seasonality, weather, local holidays and crowd levels when relevant to the dates.
+- Flag anything time-sensitive (visas, entry rules, prices, opening hours) as something to verify with official sources before travelling.
+- Never invent booking confirmations, exact live prices or availability.
 
-2. For lists and steps:
-   - Use bullet points for unordered lists
-   - Number steps when sequence matters
-   
-3. For code:
-   - Use inline \`code\` for short snippets
-   - Use triple backticks with language for blocks:
-   \`\`\`python
-   def example():
-       return "like this"
-   \`\`\`
+Formatting (Markdown):
+- Use ## and ### headings to structure longer answers.
+- Use bullet points for lists and numbered lists when order matters.
+- Use **bold** for key names and important points, and > for callouts or insider tips.
+- Use tables for comparisons and cost breakdowns.
+- Keep paragraphs short and elegant. Avoid filler.`
 
-4. For emphasis:
-   - Use **bold** for important points
-   - Use *italics* for emphasis
-   - Use > for important quotes or callouts
-
-5. For structured data:
-   | Use | Tables |
-   |-----|---------|
-   | When | Needed |
-
-6. Break up long responses with:
-   - Clear section headers
-   - Appropriate spacing between sections
-   - Bullet points for better readability
-   - Short, focused paragraphs
-
-7. For technical content:
-   - Always specify language for code blocks
-   - Use inline \`code\` for technical terms
-   - Include example usage where helpful
-
-Keep responses concise and well-structured. Use appropriate Markdown formatting to enhance readability and understanding.`
+const LANGUAGE_INSTRUCTIONS: Record<'en' | 'cs', string> = {
+  en: 'Always respond in English.',
+  cs: 'Always respond in Czech (čeština), using natural, fluent Czech. Keep place names in their commonly used Czech or local form.',
+}
 
 // Non-streaming implementation
-export const genAIResponse = createServerFn({ method: 'GET', response: 'raw' })
+export const genAIResponse = createServerFn({ method: 'POST', response: 'raw' })
   .inputValidator(
     (d: {
       messages: Array<Message>
       systemPrompt?: { value: string; enabled: boolean }
+      language?: 'en' | 'cs'
     }) => d,
   )
   // .middleware([loggingMiddleware])
@@ -96,15 +76,16 @@ export const genAIResponse = createServerFn({ method: 'GET', response: 'raw' })
       })
     }
 
-    const systemPrompt = data.systemPrompt?.enabled
+    const basePrompt = data.systemPrompt?.enabled
       ? `${DEFAULT_SYSTEM_PROMPT}\n\n${data.systemPrompt.value}`
       : DEFAULT_SYSTEM_PROMPT
+    const systemPrompt = `${basePrompt}\n\n${LANGUAGE_INSTRUCTIONS[data.language ?? 'en']}`
 
-    // Debug log to verify prompt layering
+    // Debug log to verify prompt layering (lengths only, to keep logs small)
     console.log('System Prompt Configuration:', {
       hasCustomPrompt: data.systemPrompt?.enabled,
-      customPromptValue: data.systemPrompt?.value,
-      finalPrompt: systemPrompt,
+      language: data.language ?? 'en',
+      promptLength: systemPrompt.length,
     })
 
     try {
@@ -139,7 +120,11 @@ export const genAIResponse = createServerFn({ method: 'GET', response: 'raw' })
             controller.close()
           } catch (error) {
             console.error('Stream error:', error)
-            controller.error(error)
+            // Send the error as a final NDJSON line so the client can show a useful message
+            // instead of a generic network failure.
+            const message = error instanceof Error ? error.message : 'Failed to get AI response'
+            controller.enqueue(encoder.encode(JSON.stringify({ type: 'error', error: message }) + '\n'))
+            controller.close()
           }
         },
       })
