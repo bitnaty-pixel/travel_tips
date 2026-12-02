@@ -82,6 +82,10 @@ code {
 .field {
   @apply w-full px-3.5 py-2.5 text-sm bg-white border rounded-xl border-sand text-ink placeholder:text-muted/60 transition;
 }
+.field,
+[data-field] {
+  scroll-margin-top: 6rem;
+}
 .field:focus {
   @apply outline-none border-forest-soft ring-4 ring-forest/10;
 }
@@ -287,4 +291,45 @@ code {
   .streaming-message {
     animation: none;
   }
+}
+
+/* ---------- Trip planner ---------- */
+.scene-clouds {
+  animation: cloudDrift 40s ease-in-out infinite alternate;
+}
+@keyframes cloudDrift {
+  from {
+    transform: translateX(-30px);
+  }
+  to {
+    transform: translateX(40px);
+  }
+}
+
+.flight-path {
+  stroke-dasharray: 6 10;
+  animation: dashMove 1.2s linear infinite;
+}
+@keyframes dashMove {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-clouds,
+  .flight-path {
+    animation: none;
+  }
+}
+
+@media print {
+  header,
+  .no-print {
+    display: none !important;
+  }
+}
+
+.section-title {
+  @apply font-serif text-2xl font-semibold text-forest;
 }

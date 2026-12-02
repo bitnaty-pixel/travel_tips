@@ -7,6 +7,9 @@ export const LANGS: Array<{ code: Lang; label: string }> = [
 
 const en = {
   brandTagline: 'AI Travel Concierge',
+  navPlan: 'Plan a trip',
+  navTools: 'Travel tools',
+  heroCta: 'Plan my trip with AI',
   heroEyebrow: 'Plan beautifully. Travel wisely.',
   heroTitle: 'Your personal travel concierge',
   heroSubtitle:
@@ -145,6 +148,9 @@ export type Dict = typeof en
 
 const cs: Dict = {
   brandTagline: 'AI cestovní concierge',
+  navPlan: 'Naplánovat cestu',
+  navTools: 'Cestovní nástroje',
+  heroCta: 'Naplánovat cestu s AI',
   heroEyebrow: 'Plánujte s lehkostí. Cestujte s rozumem.',
   heroTitle: 'Váš osobní cestovní concierge',
   heroSubtitle:
