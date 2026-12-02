@@ -1,4 +1,5 @@
 import { PlusCircle, MessageCircle, Trash2, Edit2 } from 'lucide-react';
+import { useTravel } from '../travel/TravelContext';
 
 interface SidebarProps {
   conversations: Array<{ id: string; title: string }>;
@@ -24,29 +25,32 @@ export const Sidebar = ({
   editingTitle, 
   setEditingTitle, 
   handleUpdateChatTitle 
-}: SidebarProps) => (
-  <div className="flex flex-col w-64 bg-gray-800 border-r border-gray-700">
-    <div className="p-4 border-b border-gray-700">
+}: SidebarProps) => {
+  const { t } = useTravel();
+  return (
+  <div className="flex-col hidden w-64 border-r md:flex shrink-0 bg-cream/70 border-sand/70">
+    <div className="p-4 border-b border-sand/70">
       <button
         onClick={handleNewChat}
-        className="flex items-center justify-center w-full gap-2 px-3 py-2 text-sm font-medium text-white rounded-lg bg-gradient-to-r from-orange-500 to-red-600 hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-orange-500"
+        className="w-full btn-primary"
       >
         <PlusCircle className="w-4 h-4" />
-        New Chat
+        {t.newChat}
       </button>
     </div>
 
     {/* Chat List */}
-    <div className="flex-1 overflow-y-auto">
+    <p className="px-4 pt-4 pb-2 field-label">{t.conversations}</p>
+    <div className="flex-1 px-2 pb-2 overflow-y-auto">
       {conversations.map((chat) => (
         <div
           key={chat.id}
-          className={`group flex items-center gap-3 px-3 py-2 cursor-pointer hover:bg-gray-700/50 ${
-            chat.id === currentConversationId ? 'bg-gray-700/50' : ''
+          className={`group flex items-center gap-3 px-3 py-2 rounded-xl cursor-pointer transition hover:bg-white ${
+            chat.id === currentConversationId ? 'bg-white shadow-soft' : ''
           }`}
           onClick={() => setCurrentConversationId(chat.id)}
         >
-          <MessageCircle className="w-4 h-4 text-gray-400" />
+          <MessageCircle className="w-4 h-4 shrink-0 text-moss" />
           {editingChatId === chat.id ? (
             <input
               type="text"
@@ -68,11 +72,11 @@ export const Sidebar = ({
                   setEditingTitle('')
                 }
               }}
-              className="flex-1 text-sm text-white bg-transparent focus:outline-none"
+              className="flex-1 min-w-0 text-sm bg-transparent text-forest focus:outline-none"
               autoFocus
             />
           ) : (
-            <span className="flex-1 text-sm text-gray-300 truncate">
+            <span className="flex-1 text-sm truncate text-ink">
               {chat.title}
             </span>
           )}
@@ -83,7 +87,7 @@ export const Sidebar = ({
                 setEditingChatId(chat.id)
                 setEditingTitle(chat.title)
               }}
-              className="p-1 text-gray-400 hover:text-white"
+              className="p-1 text-muted hover:text-forest"
             >
               <Edit2 className="w-3 h-3" />
             </button>
@@ -92,7 +96,7 @@ export const Sidebar = ({
                 e.stopPropagation()
                 handleDeleteChat(chat.id)
               }}
-              className="p-1 text-gray-400 hover:text-red-500"
+              className="p-1 text-muted hover:text-red-700"
             >
               <Trash2 className="w-3 h-3" />
             </button>
@@ -101,4 +105,5 @@ export const Sidebar = ({
       ))}
     </div>
   </div>
-); 
+);
+};

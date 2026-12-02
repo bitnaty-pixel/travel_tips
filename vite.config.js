@@ -6,15 +6,12 @@ import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import netlify from "@netlify/vite-plugin-tanstack-start";
 import viteTsConfigPaths from "vite-tsconfig-paths";
 
-import { TanStackRouterVite } from "@tanstack/router-plugin/vite";
-
+// Note: tanstackStart() already includes the TanStack Router plugin (file routes +
+// auto code-splitting). Registering TanStackRouterVite a second time breaks dev mode
+// with 'Duplicate declaration "hot"'.
 const basePlugins = [
   tanstackStart(),
   netlify(),
-  TanStackRouterVite({
-    autoCodeSplitting: true,
-    appDirectory: 'src',
-  }),
   viteReact(),
   tailwindcss(),
   viteTsConfigPaths({
