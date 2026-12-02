@@ -1,6 +1,6 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, Link } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
-import { Plane } from 'lucide-react'
+import { ArrowRight, Plane } from 'lucide-react'
 import { SettingsDialog } from '../components'
 import { AppHeader } from '../components/travel/AppHeader'
 import { TripProfileForm } from '../components/travel/TripProfileForm'
@@ -66,6 +66,13 @@ function Home() {
           <p className="max-w-2xl mt-6 text-base leading-relaxed sm:text-lg text-cream/75 fade-up">
             {t.heroSubtitle}
           </p>
+          <Link
+            to="/plan"
+            className="inline-flex items-center gap-2 px-6 py-3 mt-8 text-sm font-semibold transition rounded-full bg-cream text-forest hover:bg-white fade-up"
+          >
+            {t.heroCta}
+            <ArrowRight className="w-4 h-4" />
+          </Link>
         </div>
       </section>
 
@@ -96,7 +103,7 @@ function Home() {
 
       <footer className="border-t border-sand bg-cream-deep">
         <div className="flex flex-col items-center justify-between gap-3 px-5 py-8 mx-auto text-center max-w-7xl sm:px-8 sm:flex-row sm:text-left">
-          <p className="font-serif text-lg text-forest">Travel Tips · {t.brandTagline}</p>
+          <p className="font-serif text-lg text-forest">TravelMate AI · {t.brandTagline}</p>
           <p className="max-w-md text-xs text-muted">{t.footer}</p>
         </div>
       </footer>

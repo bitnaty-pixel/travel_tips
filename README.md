@@ -1,4 +1,4 @@
-# Travel Tips — AI Travel Concierge
+# TravelMate AI — Travel Concierge
 
 A premium AI travel assistant that helps travellers plan holidays and discover destinations, in **English and Czech**. Built on the TanStack Chat template (TanStack Start + Claude).
 
@@ -13,6 +13,17 @@ A premium AI travel assistant that helps travellers plan holidays and discover d
 
 You enter your trip once (departure country, destination, dates, budget and currency, number of travellers, and travel style: luxury, adventure, beach, culture or budget). It is saved in the browser and used by every section. Switch languages with the **EN / CS** toggle in the header; the AI replies in the selected language.
 
+### Trip planner (`/plan`)
+
+A trip planning form (departure city, destination or **Surprise me**, dates, budget and currency, travellers, travel style, language). On submit, the `generateTripPlan` server function (`src/utils/tripPlan.ts`) asks Claude for a structured plan through a tool with a JSON schema. The result holds a destination recommendation, an estimated budget range with breakdown and a day-by-day itinerary. The server:
+
+- validates the input again (`src/planner/validation.ts`, shared with the form)
+- streams progress events while Claude writes, then one JSON `result` or `error` event
+- checks and normalises the returned plan (dates, currency, day numbers)
+- tells the model never to state live flight prices, fares or hotel availability; all costs are labelled as estimates
+
+Uses the same `ANTHROPIC_API_KEY` / Netlify AI Gateway setup and model (`src/utils/aiConfig.ts`) as the chat.
+
 ### Where things live
 
 | Path | Purpose |
@@ -21,6 +32,8 @@ You enter your trip once (departure country, destination, dates, budget and curr
 | `src/utils/stream.ts` | Client helper that reads the streamed AI response |
 | `src/travel/` | i18n dictionary, trip context, prompts, budget model, `useAITool` hook |
 | `src/components/travel/` | Header, trip form, sections, budget calculator, chat |
+| `src/planner/`, `src/components/planner/`, `src/routes/plan.tsx` | Trip planner: types, validation, i18n, client, form, loading, results, illustrations |
+| `src/utils/tripPlan.ts` | Server function generating the structured trip plan |
 
 ## Deploy to Netlify
 

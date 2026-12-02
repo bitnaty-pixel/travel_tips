@@ -21,7 +21,7 @@ export const Route = createRootRoute({
         content: 'width=device-width, initial-scale=1',
       },
       {
-        title: 'Travel Tips — AI Travel Concierge',
+        title: 'TravelMate AI — Travel Concierge',
       },
       {
         name: 'description',

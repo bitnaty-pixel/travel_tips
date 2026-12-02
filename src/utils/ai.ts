@@ -1,5 +1,6 @@
 import { createServerFn } from '@tanstack/react-start'
 import { Anthropic } from '@anthropic-ai/sdk'
+import { AI_MODEL } from './aiConfig'
 
 export interface Message {
   id: string
@@ -7,7 +8,7 @@ export interface Message {
   content: string
 }
 
-const DEFAULT_SYSTEM_PROMPT = `You are Travel Tips AI, a warm, knowledgeable and discreet travel concierge. You help travellers discover destinations, plan holidays, estimate budgets, pack smartly and travel respectfully like a local.
+const DEFAULT_SYSTEM_PROMPT = `You are TravelMate AI, a warm, knowledgeable and discreet travel concierge. You help travellers discover destinations, plan holidays, estimate budgets, pack smartly and travel respectfully like a local.
 
 Guidelines:
 - Be specific and practical: name real places, neighbourhoods, dishes, transport options and typical price ranges.
@@ -90,7 +91,7 @@ export const genAIResponse = createServerFn({ method: 'POST', response: 'raw' })
 
     try {
       const stream = await anthropic.messages.stream({
-        model: 'claude-sonnet-4-5-20250929',
+        model: AI_MODEL,
         max_tokens: 4096,
         system: systemPrompt,
         messages: formattedMessages,
